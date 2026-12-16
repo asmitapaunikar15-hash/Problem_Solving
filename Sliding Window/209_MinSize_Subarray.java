@@ -1,21 +1,22 @@
 class Solution {
     public int minSubArrayLen(int target, int[] nums) {
-        int n=nums.length;
         int low=0;
-        int high=0;
-        int sum=0;
         int res=Integer.MAX_VALUE;
-        while(high<n){
-            sum=sum+nums[high];
+        int sum=0;
+        int n=nums.length;
+        for(int high=0;high<n;high++){
+            int i=nums[high];
+            int len=high-low+1;
+            sum+=i;
             while(sum>=target){
-                int len=high-low+1;
+                len=high-low+1;
                 res=Math.min(res,len);
                 sum=sum-nums[low];
                 low++;
-            }
-            high++;
-        }
-      
-        return res==Integer.MAX_VALUE ? 0 : res;
+            }//while
+        }//for
+        if(res==Integer.MAX_VALUE){return 0;}
+        else{
+        return res;}
     }
 }
